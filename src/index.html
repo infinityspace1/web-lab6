@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ЛР6 — TypeScript (Варіант 2)</title>
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="container header-inner">
+        <div>
+          <h1 id="app-title">Каталог записів</h1>
+          <p class="subtitle" id="api-url-display">API: ...</p>
+        </div>
+        <button id="reload-btn" type="button" class="btn btn-secondary">Оновити з API</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card form-section">
+        <h2>Додати новий запис</h2>
+        <form id="post-form" novalidate>
+          <div class="form-grid">
+            <label>
+              Заголовок *
+              <input id="title-input" name="title" type="text" placeholder="Введіть заголовок" required />
+            </label>
+            <label>
+              Автор *
+              <select id="user-select" name="userId" required>
+                <option value="">Завантаження авторів...</option>
+              </select>
+            </label>
+          </div>
+          <label class="full-width">
+            Текст запису *
+            <textarea id="body-input" name="body" rows="3" placeholder="Введіть текст" required></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Додати запис</button>
+            <span id="form-feedback" class="feedback" role="status"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="toolbar">
+        <input id="search-input" type="search" placeholder="Пошук за заголовком або текстом..." />
+        <span id="stats-label" class="stats">Показано: 0</span>
+      </section>
+
+      <section id="state-banner" class="state-banner" hidden></section>
+      <section id="posts-list" class="posts-grid" aria-live="polite"></section>
+    </main>
+
+    <dialog id="details-dialog" class="details-dialog">
+      <article id="details-content"></article>
+      <div class="dialog-actions">
+        <button id="close-dialog-btn" type="button" class="btn btn-secondary">Закрити</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="./js/main.ts"></script>
+  </body>
+</html>
